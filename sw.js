@@ -1,12 +1,12 @@
 /* Board-Tong 독립 스마트 판서 보드 서비스 워커 */
-var CACHE_VERSION = 'board-tong-v2.8.19';
+var CACHE_VERSION = 'board-tong-v2.8.20';
 var CACHE_NAME = 'board-tong-' + CACHE_VERSION;
 
 var PRECACHE = [
   './',
   './index.html',
-  './smart-board.css?v=2.8.4',
-  './smart-board.js?v=2.8.4',
+  './smart-board.css?v=2.8.5',
+  './smart-board.js?v=2.8.5',
   './smart-board-icons.js?v=2',
   './smart-board-guide.html',
   './manifest.webmanifest',
