@@ -4500,6 +4500,8 @@
     });
     grid.querySelectorAll('[data-del-note]').forEach(function (db) {
       db.addEventListener('click', async function () {
+        var target = notes.find(function (n) { return n.id === db.getAttribute('data-del-note'); });
+        if (!confirm('[' + (target && target.title ? target.title : '판서 노트') + '] 노트를 삭제할까요? 삭제한 노트는 되돌릴 수 없습니다.')) return;
         await dbDeleteNote(db.getAttribute('data-del-note'));
         renderVaultUi();
         showToast('노트를 삭제했습니다.');

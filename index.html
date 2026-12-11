@@ -13,7 +13,7 @@
   <script src="./libs/jszip.min.js"></script>
   <script src="./libs/pdf-lib.min.js"></script>
   <script src="./libs/pdf.min.js"></script>
-  <link rel="stylesheet" href="./smart-board.css?v=2.8.5">
+  <link rel="stylesheet" href="./smart-board.css?v=2.8.6">
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(function (regs) {
@@ -24,10 +24,10 @@
 </head>
 <body class="sb-theme-dark">
   <!-- 상단 가장자리 마우스/S펜 호버 시 자동 숨김 팔레트를 다시 내려주는 센서 바 -->
-  <div class="sb-top-hover-sensor" id="sbTopHoverSensor" title="마우스나 S펜을 상단 끝으로 가져가면 팔레트가 자동으로 펼쳐집니다"></div>
+  <div class="sb-top-hover-sensor no-print" id="sbTopHoverSensor" title="마우스나 S펜을 상단 끝으로 가져가면 팔레트가 자동으로 펼쳐집니다"></div>
 
   <!-- 팔레트가 숨겨졌을 때 상단 중앙에 뜨는 미니 열기 바 (사용설명서·전체화면 즉시 접근 가능) -->
-  <div class="sb-floating-opener" id="sbFloatingOpener" style="display:none;">
+  <div class="sb-floating-opener no-print" id="sbFloatingOpener" style="display:none;">
     <button type="button" class="sb-opener-btn" id="sbOpenPaletteBtn" title="상단 도구 팔레트 펼치기 (Tab)">▼ 도구 팔레트 펼치기<kbd class="sb-key">Tab</kbd></button>
     <button type="button" class="sb-opener-quick" id="sbFloatingHelpBtn" title="사용설명서 열기">사용설명서</button>
     <button type="button" class="sb-opener-quick" id="sbFloatingFsBtn" title="꽉 찬 전체화면 전환 (F)">전체화면<kbd class="sb-key">F</kbd></button>
@@ -37,7 +37,7 @@
   <!-- 메인 전체화면 워크스페이스 (100vw x 100dvh 꽉 찬 화면 송출 대응) -->
   <main class="sb-workspace" id="sbWorkspace">
     <!-- 상단 가로형 통합 자동숨김 팔레트 -->
-    <header class="sb-palette sb-top-palette" id="sbPalette" aria-label="상단 통합 판서 팔레트">
+    <header class="sb-palette sb-top-palette no-print" id="sbPalette" aria-label="상단 통합 판서 팔레트">
       <!-- 1열(최상단 우선 바): 교무수첩 / 사용설명서 / 전체화면 / 단축키 / 광고제거 / 노트·열기 / 4대 모드 / PNG·PDF 저장 -->
       <div class="sb-top-row sb-top-row-primary">
         <!-- 최우선 메뉴: 사용설명서 & 전체화면 최상단 배치 -->
@@ -124,12 +124,12 @@
         <!-- 색상(숫자 1~6) & 볼륨형 굵기 조절 버튼(- / +) -->
         <div class="sb-top-group">
           <div class="sb-color-row" id="sbColorGroup" aria-label="펜 색상">
-            <button type="button" class="sb-color-dot active" data-color="#ef4444" data-key="1" style="background:#ef4444" title="빨강 (단축키 1)"></button>
-            <button type="button" class="sb-color-dot" data-color="#22c55e" data-key="2" style="background:#22c55e" title="초록 (단축키 2)"></button>
-            <button type="button" class="sb-color-dot" data-color="#3b82f6" data-key="3" style="background:#3b82f6" title="파랑 (단축키 3)"></button>
-            <button type="button" class="sb-color-dot" data-color="#facc15" data-key="4" style="background:#facc15" title="노랑 (단축키 4)"></button>
-            <button type="button" class="sb-color-dot" data-color="#f8fafc" data-key="5" style="background:#f8fafc" title="아이보리/흰색 (단축키 5)"></button>
-            <button type="button" class="sb-color-dot" data-color="#0f172a" data-key="6" style="background:#0f172a" title="검정 (단축키 6)"></button>
+            <button type="button" class="sb-color-dot active" data-color="#ef4444" data-key="1" style="background:#ef4444" aria-label="펜 색상 빨강" title="빨강 (단축키 1)"></button>
+            <button type="button" class="sb-color-dot" data-color="#22c55e" data-key="2" style="background:#22c55e" aria-label="펜 색상 초록" title="초록 (단축키 2)"></button>
+            <button type="button" class="sb-color-dot" data-color="#3b82f6" data-key="3" style="background:#3b82f6" aria-label="펜 색상 파랑" title="파랑 (단축키 3)"></button>
+            <button type="button" class="sb-color-dot" data-color="#facc15" data-key="4" style="background:#facc15" aria-label="펜 색상 노랑" title="노랑 (단축키 4)"></button>
+            <button type="button" class="sb-color-dot" data-color="#f8fafc" data-key="5" style="background:#f8fafc" aria-label="펜 색상 아이보리/흰색" title="아이보리/흰색 (단축키 5)"></button>
+            <button type="button" class="sb-color-dot" data-color="#0f172a" data-key="6" style="background:#0f172a" aria-label="펜 색상 검정" title="검정 (단축키 6)"></button>
           </div>
           <div class="sb-size-stepper" title="펜 굵기 조절 (− 작게 / + 크게 · 마우스 휠 지원)">
             <button type="button" class="sb-size-step-btn" id="sbSizeDecBtn" aria-label="굵기 작게" title="굵기 작게 (−)">−</button>
@@ -181,7 +181,7 @@
     <!-- 중앙 100% 전체화면 캔버스 스테이지 (100vw x 100dvh 꽉 찬 송출 화면) -->
     <div class="sb-stage-wrap" id="sbStageWrap">
       <!-- 내장 웹 브라우저 하단 슬림 주소·유튜브·스탬프 제어 바 (상단 팔레트와 겹치지 않도록 하단 배치) -->
-      <div class="sb-web-bar" id="sbWebBar" style="display:none;">
+      <div class="sb-web-bar no-print" id="sbWebBar" style="display:none;">
         <div class="sb-web-presets">
           <button type="button" class="sb-mini-btn" data-web-url="https://www.geogebra.org/classic?lang=ko">지오지브라</button>
           <button type="button" class="sb-mini-btn" data-web-url="https://www.desmos.com/calculator?lang=ko">데스모스</button>
@@ -216,7 +216,7 @@
         </div>
       </div>
 
-      <div class="sb-zoom-badge" id="sbZoomBadge" style="display:none;">
+      <div class="sb-zoom-badge no-print" id="sbZoomBadge" style="display:none;">
         <span id="sbZoomText">확대 2.0x</span>
         <button type="button" class="sb-mini-btn" id="sbZoomHandBtn" title="손 도구: 끌어서 확대한 화면 옮기기 (M · Move)">✋ 이동 <kbd class="sb-key">M</kbd></button>
         <button type="button" class="sb-mini-btn" id="sbZoomResetBtn">100% 복귀</button>
@@ -244,14 +244,14 @@
       </div>
 
       <!-- 우측 하단 미니 플로팅 네비게이터 (팔레트 자동숨김 중에도 페이지·PPTX 액션을 한 손가락으로 조작) -->
-      <div class="sb-mini-nav" id="sbMiniNav">
+      <div class="sb-mini-nav no-print" id="sbMiniNav">
         <button type="button" class="sb-mini-nav-btn" id="sbMiniPrevBtn" title="이전 쪽/액션">◀</button>
         <span class="sb-mini-nav-label" id="sbMiniNavLabel">1 / 1</span>
         <button type="button" class="sb-mini-nav-btn" id="sbMiniNextBtn" title="다음 쪽/액션">▶</button>
       </div>
 
       <!-- 상태 토스트 -->
-      <div class="sb-toast" id="sbToast" style="display:none;"></div>
+      <div class="sb-toast no-print" id="sbToast" style="display:none;"></div>
     </div>
 
     <!-- 게시 모드 조각 레이어 (페이지·모드 전환 시에도 항상 최상단 유지) -->
@@ -261,7 +261,7 @@
   <!-- ================================================================= -->
   <!-- 책장형 폴더 & 판서 노트 보관함 모달 (IndexedDB) -->
   <!-- ================================================================= -->
-  <div class="sb-modal" id="sbVaultModal">
+  <div class="sb-modal no-print" id="sbVaultModal">
     <div class="sb-modal-card sb-modal-vault">
       <div class="sb-modal-head">
         <div>
@@ -351,7 +351,7 @@
   <!-- ================================================================= -->
   <!-- 키보드 단축키 전체창 안내 모달 (#sbShortcutModal — 전체 창 + 내부 스크린샷 첨부) -->
   <!-- ================================================================= -->
-  <div class="sb-modal" id="sbShortcutModal">
+  <div class="sb-modal no-print" id="sbShortcutModal">
     <div class="sb-modal-card sb-handout-card" id="sbShortcutModalCard">
       <div class="sb-modal-head">
         <div>
@@ -373,7 +373,7 @@
   <!-- ================================================================= -->
   <!-- 무료 OCR 설정 & 발급 매뉴얼 모달 (#sbOcrCfgModal) -->
   <!-- ================================================================= -->
-  <div class="sb-modal" id="sbOcrCfgModal">
+  <div class="sb-modal no-print" id="sbOcrCfgModal">
     <div class="sb-modal-card sb-modal-wide">
       <div class="sb-modal-head">
         <div>
@@ -420,7 +420,7 @@
   </div>
 
   <!-- OCR 변환 결과 모달 -->
-  <div class="sb-modal" id="sbOcrResultModal">
+  <div class="sb-modal no-print" id="sbOcrResultModal">
     <div class="sb-modal-card">
       <div class="sb-modal-head">
         <h3>판서 → 글씨 변환 결과</h3>
@@ -442,7 +442,7 @@
   <!-- ================================================================= -->
   <!-- 사용설명서 모달 (#sbHelpModal) — smart-board-guide.html(영상 매뉴얼)을 창 안에 띄웁니다 -->
   <!-- ================================================================= -->
-  <div class="sb-modal" id="sbHelpModal">
+  <div class="sb-modal no-print" id="sbHelpModal">
     <div class="sb-modal-card sb-modal-guide is-fullscreen" id="sbHelpModalCard">
       <div class="sb-modal-head">
         <div>
@@ -463,7 +463,7 @@
   <!-- ================================================================= -->
   <!-- 모바일(Firefox + uBlock Origin) & PC 유튜브 광고제거 스크린샷 매뉴얼 모달 (#sbAdBlockModal) -->
   <!-- ================================================================= -->
-  <div class="sb-modal" id="sbAdBlockModal">
+  <div class="sb-modal no-print" id="sbAdBlockModal">
     <div class="sb-modal-card sb-modal-guide is-fullscreen">
       <div class="sb-modal-head">
         <div>
@@ -532,7 +532,7 @@
   <!-- ================================================================= -->
   <!-- 펜 종류 통합 드롭다운 메뉴 (#sbPenMenu — 삼성노트 필기감 5종 + 굵기 프리셋) -->
   <!-- ================================================================= -->
-  <div class="sb-tool-popover sb-pen-popover" id="sbPenMenu" role="menu" aria-label="펜 종류 및 굵기 선택">
+  <div class="sb-tool-popover no-print sb-pen-popover" id="sbPenMenu" role="menu" aria-label="펜 종류 및 굵기 선택">
     <div class="sb-pop-sec-title">펜 종류 (삼성노트 필기감)</div>
     <div class="sb-pen-style-list">
       <button type="button" class="sb-pen-opt active" data-pen-style="fountain">
@@ -580,7 +580,7 @@
   <!-- ================================================================= -->
   <!-- 도형 · 스탬프 · 텍스트 카테고리 드롭다운 메뉴 (#sbMoreToolsMenu) -->
   <!-- ================================================================= -->
-  <div class="sb-tool-popover sb-eraser-popover" id="sbEraserMenu" role="menu" aria-label="지우개 및 전체 지우기">
+  <div class="sb-tool-popover no-print sb-eraser-popover" id="sbEraserMenu" role="menu" aria-label="지우개 및 전체 지우기">
     <div class="sb-pop-sec-title">지우개</div>
     <div class="sb-pop-grid">
       <button type="button" class="sb-tool-btn sb-pop-tool-btn sb-pop-full-btn" data-sb-tool="eraser" title="문지른 선을 지우는 지우개 (E · Eraser)"><span>지우개</span><kbd>E</kbd></button>
@@ -594,7 +594,7 @@
     <p class="sb-pop-note">실수로 지웠다면 바로 되돌리기(Ctrl+Z)로 한꺼번에 되살아납니다.</p>
   </div>
 
-  <div class="sb-tool-popover sb-laser-popover" id="sbLaserMenu" role="menu" aria-label="레이저 모양 · 색 · 유지 시간">
+  <div class="sb-tool-popover no-print sb-laser-popover" id="sbLaserMenu" role="menu" aria-label="레이저 모양 · 색 · 유지 시간">
     <div class="sb-pop-sec-title">레이저 모양</div>
     <div class="sb-laser-style-row">
       <button type="button" class="sb-size-preset-btn" data-laser-style="neon" title="빛나는 실선 (기본)">〰 네온 선</button>
@@ -605,12 +605,12 @@
     </div>
     <div class="sb-pop-sec-title" style="margin-top:8px;">레이저 색</div>
     <div class="sb-laser-color-row">
-      <button type="button" data-laser-color="red" style="background:#ef4444" title="빨강"></button>
-      <button type="button" data-laser-color="green" style="background:#22c55e" title="초록"></button>
-      <button type="button" data-laser-color="blue" style="background:#3b82f6" title="파랑"></button>
-      <button type="button" data-laser-color="yellow" style="background:#facc15" title="노랑"></button>
-      <button type="button" data-laser-color="purple" style="background:#a855f7" title="보라"></button>
-      <button type="button" data-laser-color="white" style="background:#f8fafc" title="흰색"></button>
+      <button type="button" data-laser-color="red" aria-label="레이저 색상 빨강" style="background:#ef4444" title="빨강"></button>
+      <button type="button" data-laser-color="green" aria-label="레이저 색상 초록" style="background:#22c55e" title="초록"></button>
+      <button type="button" data-laser-color="blue" aria-label="레이저 색상 파랑" style="background:#3b82f6" title="파랑"></button>
+      <button type="button" data-laser-color="yellow" aria-label="레이저 색상 노랑" style="background:#facc15" title="노랑"></button>
+      <button type="button" data-laser-color="purple" aria-label="레이저 색상 보라" style="background:#a855f7" title="보라"></button>
+      <button type="button" data-laser-color="white" aria-label="레이저 색상 흰색" style="background:#f8fafc" title="흰색"></button>
     </div>
     <div class="sb-pop-sec-title" style="margin-top:8px;">레이저 선이 남아 있는 시간 <small>(네온·점선·형광 띠)</small></div>
     <div class="sb-size-presets sb-laser-hold-row">
@@ -627,7 +627,7 @@
     <p class="sb-pop-note">짧게: 가리키기만 할 때 · 길게: 설명하는 동안 남겨 둘 때<br>[계속]은 다른 도구로 바꾸거나 [지금 지우기]를 누르면 사라집니다. Shift+D로 시간을 바로 바꿀 수 있습니다.<br>혜성 꼬리·점만은 손을 떼면 바로 사라집니다.</p>
   </div>
 
-  <div class="sb-tool-popover" id="sbMoreToolsMenu" role="menu" aria-label="도형 및 추가 판서 도구">
+  <div class="sb-tool-popover no-print" id="sbMoreToolsMenu" role="menu" aria-label="도형 및 추가 판서 도구">
     <div class="sb-pop-sec-title">도형 그리기</div>
     <div class="sb-pop-grid">
       <button type="button" class="sb-tool-btn sb-pop-tool-btn" data-sb-tool="line" title="반듯한 직선 (L · Line)"><span>직선</span><kbd>L</kbd></button>
@@ -661,7 +661,7 @@
   <!-- ================================================================= -->
   <!-- 보드 배경 · S펜 · 정리 설정 드롭다운 메뉴 (#sbBoardMoreMenu) -->
   <!-- ================================================================= -->
-  <div class="sb-tool-popover sb-board-popover" id="sbBoardMoreMenu" role="menu" aria-label="보드 배경 및 추가 설정">
+  <div class="sb-tool-popover no-print sb-board-popover" id="sbBoardMoreMenu" role="menu" aria-label="보드 배경 및 추가 설정">
     <div class="sb-pop-sec-title">칠판 배경 전환</div>
     <div class="sb-bg-group-row sb-pop-bg-row" role="group" aria-label="배경 전환">
       <button type="button" class="sb-mini-btn active" data-sb-bg="dark" title="어두운 칠판 (K)">칠판 (K)</button>
@@ -695,7 +695,7 @@
   </div>
 
   <!-- 아이콘 모음 창 (#sbIconPanel · 떠 있는 위젯) -->
-  <div class="sb-icon-panel" id="sbIconPanel" role="dialog" aria-label="아이콘 모음">
+  <div class="sb-icon-panel no-print" id="sbIconPanel" role="dialog" aria-label="아이콘 모음">
     <div class="sb-icon-head" id="sbIconHead">
       <b>🧩 아이콘 모음</b><small>① 아이콘 고르기 → ② 판서를 누르면 붙음</small>
       <span class="sp"></span>
@@ -728,7 +728,7 @@
   </div>
 
   <!-- 단축키 내 마음대로 설정 모달 (#sbScModal) -->
-  <div class="sb-modal" id="sbScModal">
+  <div class="sb-modal no-print" id="sbScModal">
     <div class="sb-modal-card sb-modal-wide sb-sc-modal">
       <div class="sb-modal-head">
         <div>
@@ -753,7 +753,7 @@
   </div>
 
   <!-- 수정 이력 모달 (#sbChangelogModal) -->
-  <div class="sb-modal" id="sbChangelogModal">
+  <div class="sb-modal no-print" id="sbChangelogModal">
     <div class="sb-modal-card" style="max-width:640px;">
       <div class="sb-modal-head">
         <div>
@@ -769,7 +769,7 @@
   <!-- ================================================================= -->
   <!-- 노트 필기 백업 · 복원 빠른 팝오버 (#sbBackupMenu) -->
   <!-- ================================================================= -->
-  <div class="sb-save-popover" id="sbBackupMenu" role="menu" aria-label="판서 노트 백업 및 복원">
+  <div class="sb-save-popover no-print" id="sbBackupMenu" role="menu" aria-label="판서 노트 백업 및 복원">
     <button type="button" class="sb-save-pop-item" id="sbMenuBackupAllBtn" role="menuitem">
       <span class="sb-save-pop-badge is-json">백업</span>
       <span class="sb-save-pop-text">
@@ -803,7 +803,7 @@
   <!-- ================================================================= -->
   <!-- PNG · PDF 저장 선택 팝오버 (#sbSaveMenu) -->
   <!-- ================================================================= -->
-  <div class="sb-save-popover" id="sbSaveMenu" role="menu" aria-label="PNG 또는 PDF로 저장">
+  <div class="sb-save-popover no-print" id="sbSaveMenu" role="menu" aria-label="PNG 또는 PDF로 저장">
     <button type="button" class="sb-save-pop-item" id="sbSavePngBtn" role="menuitem">
       <span class="sb-save-pop-badge is-png">PNG</span>
       <span class="sb-save-pop-text">
@@ -835,7 +835,7 @@
   </div>
 
   <!-- 공유 팝오버 (#sbShareMenu) -->
-  <div class="sb-save-popover" id="sbShareMenu" role="menu" aria-label="PNG 또는 PDF로 공유">
+  <div class="sb-save-popover no-print" id="sbShareMenu" role="menu" aria-label="PNG 또는 PDF로 공유">
     <button type="button" class="sb-save-pop-item" id="sbSharePngBtn" role="menuitem">
       <span class="sb-save-pop-badge is-png">PNG</span>
       <span class="sb-save-pop-text"><b>현재 화면 PNG로 공유</b><small>공유 창에서 노션·카카오톡·드라이브·메일 등으로 바로 보내기</small></span>
@@ -855,7 +855,7 @@
   </div>
 
   <!-- 공유 준비 완료 (#sbShareReadyModal) — 파일 만드는 데 오래 걸리면 한 번 더 눌러 공유합니다 -->
-  <div class="sb-modal" id="sbShareReadyModal">
+  <div class="sb-modal no-print" id="sbShareReadyModal">
     <div class="sb-modal-card" style="max-width:380px;">
       <div class="sb-modal-head"><div><span class="sb-guide-kicker">공유 준비 완료</span><h3 id="sbShareReadyTitle">파일이 준비되었습니다</h3></div></div>
       <div style="display:flex;gap:8px;padding:14px 20px 20px;">
@@ -868,7 +868,7 @@
   <!-- ================================================================= -->
   <!-- 통합 파일·링크·구글 드라이브 열기 모달 (#sbFileHubModal) -->
   <!-- ================================================================= -->
-  <div class="sb-modal" id="sbFileHubModal">
+  <div class="sb-modal no-print" id="sbFileHubModal">
     <div class="sb-modal-card sb-modal-filehub">
       <div class="sb-modal-head">
         <div>
@@ -953,6 +953,6 @@
   </div>
 
   <script src="./smart-board-icons.js?v=2"></script>
-  <script src="./smart-board.js?v=2.8.5"></script></script>
+  <script src="./smart-board.js?v=2.8.6"></script></script>
 </body>
 </html>

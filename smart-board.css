@@ -2225,8 +2225,23 @@ body.sb-web-active .sb-page-inline { display: none; }
   .sb-mode-btn kbd, .sb-tool-btn kbd, .sb-btn .sb-key, .sb-pal-fold-btn .sb-key { display: none; }
   .sb-color-dot::after { display: none; }
 }
+/* 390px대 모바일: 상단 팔레트 2줄을 더 납작하게 줄여 보드 영역 확보 (가로 스크롤 유지) */
+@media (max-width: 520px) {
+  .sb-top-row-primary { padding-bottom: 2px; }
+  .sb-top-row-primary .sb-btn,
+  .sb-top-row-primary .sb-btn-xs,
+  .sb-top-row-primary .sb-mode-btn,
+  .sb-top-row-primary .sb-spen-pill,
+  .sb-top-row-primary .sb-pal-fold-btn { padding: 3px 5px; font-size: 0.68rem; }
+  .sb-top-row-tools .sb-tool-btn,
+  .sb-top-row-tools .sb-btn-xs { padding: 3px 4px; font-size: 0.66rem; }
+  .sb-top-row-tools .sb-color-dot { width: 17px; height: 17px; }
+  .sb-visitor-pill { display: none; }
+}
 @media print {
   .sb-color-dot::after { display: none; }
+  /* 인쇄 시 상단 팔레트·모달·팝오버 등 UI는 숨기고 판서판만 출력 */
+  .no-print { display: none !important; }
 }
 
 /* 노트함 — 순서 바꾸기 · 다른 학급으로 복사 */
