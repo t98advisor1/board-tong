@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "보드통 - 수업용 판서 보드",
+  "short_name": "보드통",
+  "version": "1.0.0",
+  "description": "PDF·PPTX·이미지 위에 바로 판서하는 수업용 전체화면 칠판입니다. 펜·레이저·번호 스탬프, 노트 보관함, PNG·PDF 저장을 지원합니다.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "보드통 열기",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["unlimitedStorage"],
+  "homepage_url": "https://boardtong.vercel.app/"
+}

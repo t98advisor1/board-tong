@@ -5217,6 +5217,11 @@
     });
     (async function recordSbVisit() {
       var h0 = location.hostname;
+      // 크롬 확장 프로그램으로 실행할 때는 방문 통계를 보내지 않습니다(웹스토어 개인정보 신고 항목 최소화).
+      if (location.protocol === 'chrome-extension:') {
+        if (el('sbUsageStatus')) el('sbUsageStatus').textContent = '확장 프로그램에서는 방문 수를 집계하지 않습니다.';
+        return;
+      }
       if (h0 === 'localhost' || h0 === '127.0.0.1' || /^192\.168\./.test(h0) || /^10\./.test(h0)) {
         if (el('sbUsageStatus')) el('sbUsageStatus').textContent = '로컬 실행 중에는 방문 수를 집계하지 않습니다.';
         return;
@@ -6399,7 +6404,9 @@
     // 단독 안드로이드 PWA / Vercel 링크 실행을 위한 서비스 워커 등록
     var h = location.hostname;
     var isLocal = h === 'localhost' || h === '127.0.0.1' || /^192\.168\./.test(h);
-    if (!isLocal && 'serviceWorker' in navigator) {
+    // 크롬 확장 프로그램은 파일이 이미 기기에 있으므로 서비스 워커를 등록하지 않습니다.
+    var isExtension = location.protocol === 'chrome-extension:';
+    if (!isLocal && !isExtension && 'serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(function () {});
     }
   }
